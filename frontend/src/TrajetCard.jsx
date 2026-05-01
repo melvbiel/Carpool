@@ -15,25 +15,27 @@ import DirectionsCarIcon from "@mui/icons-material/DirectionsCar";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import PeopleIcon from "@mui/icons-material/People";
+import { useNavigate } from "react-router-dom";
  
+
 function TrajetCard({ trajet }) {
+  const navigate = useNavigate();
   // On déstructure les props pour accéder facilement aux données
   const {
     Id_Trajet,
     trajet_departloc,
     trajet_arrivee,
-    trajet_heuredepart,
+    trajet_heuredepart, 
     trajet_duree,
     user_prenom,
     user_nom,
-    // Ces champs sont en prévision — tu pourras les ajouter dans ta BDD plus tard
-    prix = "5.49",
-    places_disponibles = 2,
-    places_total = 4,
-    non_fumeur = true,
-    voiture = "Mazda MX-5",
-    adresse_depart = "8 rue de l'hôtel de ville",
-    note_conducteur = 5,
+    trajet_prix,
+    trajet_places_disponibles,
+    trajet_places_total,
+    trajet_non_fumeur,
+    trajet_voiture,
+    trajet_adresse_depart,
+    trajet_note_conducteur,
   } = trajet;
  
   // On génère les initiales du conducteur pour l'Avatar
@@ -100,7 +102,7 @@ function TrajetCard({ trajet }) {
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <LocationOnIcon sx={{ color: "#888", fontSize: 16 }} />
             <Typography variant="body2" color="text.secondary">
-              {adresse_depart}
+              {trajet_adresse_depart}
             </Typography>
           </Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
@@ -110,7 +112,7 @@ function TrajetCard({ trajet }) {
               variant="body2"
               color="text.secondary"
             >
-              {places_disponibles}/{places_total} places disponibles
+              {trajet_places_disponibles}/{trajet_places_total} places disponibles
             </Typography>
           </Box>
         </Box>
@@ -142,7 +144,7 @@ function TrajetCard({ trajet }) {
             </Typography>
             <Rating
               data-cy={`trajet-rating-${Id_Trajet}`}
-              value={note_conducteur}
+              value={trajet_note_conducteur}
               readOnly
               size="small"
               sx={{ "& .MuiRating-iconFilled": { color: "#F59E0B" } }}
@@ -152,7 +154,7 @@ function TrajetCard({ trajet }) {
  
         {/* --- CHIPS : caractéristiques --- */}
         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mb: 2 }}>
-          {non_fumeur && (
+          {trajet_non_fumeur && (
             <Chip
               data-cy={`trajet-chip-nonfumeur-${Id_Trajet}`}
               icon={<SmokeFreeIcon />}
@@ -164,7 +166,7 @@ function TrajetCard({ trajet }) {
           <Chip
             data-cy={`trajet-chip-voiture-${Id_Trajet}`}
             icon={<DirectionsCarIcon />}
-            label={voiture}
+            label={trajet_voiture}
             size="small"
             sx={{ backgroundColor: "#F3F4F6", color: "#374151" }}
           />
@@ -187,11 +189,12 @@ function TrajetCard({ trajet }) {
           fontWeight={800}
           sx={{ color: "#7C3AED" }}
         >
-          {prix}€
+          {trajet_prix}€
         </Typography>
         <Button
           data-cy={`trajet-btn-reserver-${Id_Trajet}`}
           variant="contained"
+          onClick={() => navigate(`/trajet/${Id_Trajet}`)}
           sx={{
             backgroundColor: "#F97316",
             borderRadius: "8px",

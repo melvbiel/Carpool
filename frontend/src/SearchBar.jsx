@@ -8,16 +8,20 @@ import {
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 
-export default function SearchBar() {
+export default function SearchBar({ onSearch }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [date, setDate] = useState("");
   const [passengers, setPassengers] = useState(1);
 
-  const handleSubmit = () => {
-    console.log({ from, to, date, passengers });
-    // TODO: call API
-  };
+ const handleSubmit = () => {
+  onSearch({
+    from,
+    to,
+    date,
+    passengers,
+  });
+};
 
   return (
     <Paper
